@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <title>FloraDesk</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h3> ❀ FloraDesk</h3>
+            <p>Pépinière intelligente</p>
+        </div>
+
+    </header>
+    <main>
+        <section>
+            <article class="titremain">
+                <img src="assets/Logo de plante en pot vert sauge.png" alt="Illustration d'une plante">
+                <div>
+                    <h1>Bienvenue sur FloraDesk !</h1>
+                    <p>Gérez votre pépinière facilement</p>
+                </div>
+            </article>
+
+            <article class="statistiques">
+                <div class="statistique-card">
+                    <div class="stat-icon">
+                        <i class="fa-brands fa-pagelines"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>9</h4>
+                        <p>Références</p>
+                    </div>
+                </div>
+
+                <div class="statistique-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>142</h4>
+                        <p>Unités en stock</p>
+                    </div>
+                </div>
+
+                <div class="statistique-card">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>7 430 DH</h4>
+                        <p>Valeur totale</p>
+                    </div>
+                </div>
+
+            </article>
+        </section>
+
+<section class="meteo">
+
+    <article class="meteo-header">
+        <div>
+            <h2><i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière</h2>
+            <p>Conditions météorologiques actuelles</p>
+        </div>
+        <span class="meteo-ville">
+            <i class="fa-solid fa-location-dot"></i>
+            Agadir, Maroc
+        </span>
+    </article>
+
+    <article class="meteo-contenu">
+
+        <div class="temperature">
+            <i class="fa-solid fa-sun"></i>
+            <h3>24°C</h3>
+            <p>Ensoleillé</p>
+        </div>
+
+        <div class="meteo-details">
+
+            <div class="meteo-item">
+                <i class="fa-solid fa-wind"></i>
+                <div>
+                    <span>Vent</span>
+                    <strong>12 km/h</strong>
+                </div>
+            </div>
+
+            <div class="meteo-item">
+                <i class="fa-solid fa-cloud-rain"></i>
+                <div>
+                    <span>Pluie</span>
+                    <strong>0 mm</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="meteo-conseil">
+        <i class="fa-solid fa-leaf"></i>
+        <p>
+            <strong>Conseil :</strong>
+            Surveillez l'arrosage des plantes.
+        </p>
+    </article>
+
+    <article class="meteo-recherche">
+        <label for="ville">Ou saisir une autre ville</label>
+
+        <div class="meteo-input">
+            <input type="text" id="ville" placeholder="Ex : Marrakech">
+            <button type="button">
+                <i class="fa-solid fa-rotate"></i>
+                Actualiser
+            </button>
+        </div>
+    </article>
+
+</section>
+
+<section class="ajout-plante">
+      <div class="ajout-intro">
+
+        <div class="intro-icon">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+
+        <h2>Ajouter une plante</h2>
+
+        <p>
+            Enrichissez votre pépinière avec de nouvelles plantes
+            et gardez votre collection bien organisée.
+        </p>
+
+        
+
+        <div class="intro-message">
+            <i class="fa-solid fa-leaf"></i>
+            <span>
+                Chaque champ est vérifié pendant la saisie.
+                Les champs avec * sont obligatoires.
+            </span>
+        </div>
+
+        <div class="intro-decoration">
+            <i class="fa-solid fa-leaf"></i>
+            <i class="fa-solid fa-seedling"></i>
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+
+    </div>
+
+
+    <div class="formulaire-container">
+
+        <form class="form-plante">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="nom">Nom *</label>
+                    <input type="text" id="nom"
+                        placeholder="Ex : Lavande">
+                </div>
+
+                <div class="form-group">
+                    <label for="quantite">Quantité *</label>
+                    <input type="number" id="quantite"
+                        placeholder="Ex : 12">
+                </div>
+
+                <div class="form-group">
+                    <label for="categorie">Catégorie *</label>
+                    <select id="categorie">
+                        <option value="">Choisir une catégorie</option>
+                        <option>Aromatique</option>
+                        <option>Succulente</option>
+                        <option>Arbre</option>
+                        <option>Fleur</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="prix">Prix unitaire (DH) *</label>
+                    <input type="number" id="prix"
+                        placeholder="Ex : 15.50">
+                </div>
+
+                <div class="form-group">
+                    <label for="exposition">Exposition *</label>
+                    <select id="exposition">
+                        <option value="">Choisir l'exposition</option>
+                        <option>Plein soleil</option>
+                        <option>Mi-ombre</option>
+                        <option>Ombre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">URL de l'image (optionnel)</label>
+                    <input type="url" id="image"
+                        placeholder="https://exemple.com/image.jpg">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-ajouter">
+                    + Ajouter la plante
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+  
+
+</section>
+
+
+    </main>
+
+</body>
+
+</html>
