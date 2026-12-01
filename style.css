@@ -7,6 +7,7 @@
 
     --blanc-casse: #F8F7F2;
     --blanc: #FFFFFF;
+    
 
     --texte-principal: #333D32;
     --texte-secondaire: #777F73;
@@ -286,8 +287,10 @@ main {
 }
 
 .meteo-input {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2 , 1fr);
     gap: 12px;
+    padding: 5px;
 }
 
 .meteo-input input {
@@ -400,8 +403,9 @@ main {
 }
 
 .formulaire-container {
-    padding: 35px;
-    border-left: 1px solid var(--bordure);
+   display: grid;
+   gap: 20px;
+   padding: 20px;
 }
 
 .form-plante {
@@ -466,28 +470,199 @@ main {
    
 }
 
+.filtrage input::placeholder {
+    color: var(--texte-secondaire);
+}
+
+.filtrage input,
+.filtrage select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--vert-fonce);
+    border-radius: 9px;
+    background-color: var(--blanc-casse);
+    color: var(--texte-principal);
+    font-size: 13px;
+    outline: none;
+   
+}
+
+.tri {
+     margin-top: 10px;
+     display: grid;
+     grid-template-columns: repeat(3 , 1fr);
+     gap: 10px;
+}
+.titres_tri h2{
+    font-size: 26px;
+    color: var(--vert-foret);
+    margin: 0 0 14px;
+    line-height: 1.4;
+}
+.titres_tri p{
+    color: var(--texte-secondaire);
+}
+.titres_tri{
+    display: flex;
+    grid-template-columns: repeat(2 , 1fr);
+}
 
 
+#list_plante {
+    display: grid;
+    grid-template-columns: repeat(3,  1fr);
+    gap: 22px;
+   
+}
+
+.div_carte {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 18px;
+    
+    
+}
+.image-plante {
+    width: 100%;
+    height: 190px;
+    display: block;
+    object-fit: cover;
+}
+
+.div_titres {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.category-plante {
+    background: var(--vert-clair);
+    color: var(--vert-foret);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    
+}
+
+.div_titres h3 {
+    color: var(--vert-foret);
+    font-size: 19px;
+    margin: 0;
+}
+
+.nom-scientifique {
+    color: var(--texte-secondaire);
+    font-style: italic;
+    font-size: 13px;
+}
+
+.div_titres p {
+    margin: 0;
+    color: var(--texte-secondaire);
+    font-size: 13px;
+}
+
+.div-infos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--bordure);
+    padding-top: 13px;
+    margin-top: 5px;
+}
+
+.div-infos h4 {
+    color: var(--vert-foret);
+    font-size: 17px;
+    margin: 0;
+}
+
+.div-infos p {
+    background: var(--vert-clair);
+    color: var(--vert-foret);
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.stock-critique {
+    background: var(--rouge);
+    color: var(--blanc);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    
+}
+
+.div_button {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.div_button button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    
+}
+
+.btn-modifier {
+    background: var(--vert-fonce);
+    color: var(--blanc);
+}
+
+.btn-modifier:hover {
+    background: var(--vert-foret);
+}
+
+.btn-supprimer {
+    background: var(--blanc-casse);
+    color: var(--rouge);
+    border: 1px solid var(--rouge) !important;
+}
 
 @media (max-width: 768px) {
-        .ajout-plante {
-        grid-template-columns: 1fr;
+
+    main {
+        padding: 25px 20px;
     }
 
-    .ajout-intro {
-        padding: 25px;
+    header {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
     }
 
-    .formulaire-container {
-        border-left: none;
-        border-top: 1px solid #DCE4D7;
-        padding: 25px;
+    .titremain {
+        gap: 15px;
     }
+
+    .titremain img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .titremain h1 {
+        font-size: 24px;
+    }
+
     .statistiques {
-    
-       grid-template-columns: repeat(   1, 1fr);
-  
-     }
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .statistique-card {
+        padding: 18px;
+    }
+
+    .meteo {
+        padding: 20px;
+    }
+
     .meteo-contenu {
         flex-direction: column;
         align-items: flex-start;
@@ -496,23 +671,7 @@ main {
 
     .meteo-details {
         flex-wrap: wrap;
-        gap: 25px;
-    }
-
-    .meteo-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .meteo-input {
-        flex-direction: column;
-    }
-
-    .meteo-input button {
-        width: 100%;
+        gap: 20px;
     }
 
     .ajout-plante {
@@ -524,13 +683,135 @@ main {
     }
 
     .formulaire-container {
-        border-left: none;
-        border-top: 1px solid var(--vert-clair);
         padding: 25px;
     }
+
+    .tri {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .titres_tri {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
     .form-grid {
-        grid-template-columns: repeat(1,  1fr);
-   
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #list_plante {
+        grid-template-columns: repeat(2 , 1fr);
+    }
 }
+
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 20px 15px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    .logo h3 {
+        font-size: 21px;
+    }
+
+    .titremain {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .titremain img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .titremain h1 {
+        font-size: 21px;
+    }
+
+    .titremain p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .statistiques {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .statistique-card {
+        padding: 18px;
+    }
+
+    .meteo {
+        padding: 18px;
+    }
+
+    .meteo-header h2 {
+        font-size: 18px;
+    }
+
+    .temperature h3 {
+        font-size: 30px;
+    }
+
+    .meteo-details {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .meteo-contenu {
+        padding: 15px 0;
+    }
+    .meteo-input {
+         grid-template-columns: repeat(1 , 1fr);
+    }
+    .ajout-intro {
+        padding: 20px;
+    }
+
+    .ajout-intro h2 {
+        font-size: 22px;
+    }
+
+    .formulaire-container {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .btn-ajouter {
+        width: 100%;
+    }
+
+    .tri {
+        grid-template-columns: 1fr;
+    }
+
+    .titres_tri {
+        grid-template-columns: 1fr;
+    }
+
+    .filtrage input,
+    .filtrage select {
+        min-width: 0;
+    }
+    #list_plante {
+        grid-template-columns: repeat(1 , 1fr);
+    }
 }
+
+
+
+
 
