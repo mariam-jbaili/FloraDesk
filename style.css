@@ -4,7 +4,7 @@
     --vert-fonce: #71866A;
     --vert-clair: #DDE6D8;
     --vert-foret: #3D5C46;
-
+ 
     --blanc-casse: #F8F7F2;
     --blanc: #FFFFFF;
     
@@ -15,7 +15,11 @@
     --rouge: #D96C6C;
     --orange: #E5A65B;
     --vert-succes: #6F9B75;
-
+    --orange-fonce:#9A3B1B ;
+    --rouge_orange:#6E2A12;
+    --orange_sauge: #FCEFE6 ;
+    --orange_border :  #F1D3BF ;
+    --rougecritique : #C23A3A;
     --bordure: #E5E8E0;
     --ombre: rgba(0, 0, 0, 0.08);
 }
@@ -148,13 +152,12 @@ main {
 }
 
 
-
+/* meteo et critique */
 .meteo {
     background-color: var(--blanc);
     border: 1px solid var(--bordure);
     border-radius: 18px;
     padding: 25px;
-    margin-top: 30px;
     box-shadow: 0 3px 12px var(--ombre);
 }
 
@@ -322,7 +325,85 @@ main {
     background-color: var(--vert-fonce);
 }
 
+.stock_critique{
+    background-color: var(--orange_sauge);
+    border: 1px solid var(--orange_border); 
+    border-radius: 24px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 3px 12px var(--ombre);
+} 
+.stock_critique .ligne_critique {
+   background: var(--blanc);
+   border-radius: 14px;
+   padding: 10px 14px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   font-size: 15px;
+}
+.titre_critique{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center; 
+    gap: 10px;
+    margin: 0; 
+    font-size: 18px;
+    font-weight: 800;
+    color:var(--rouge_orange);
+}
+.titre_critique h2 {
+    margin: 0;
+    font-size: 18px;
+}
+.reste{
+    color: var(--orange-fonce);
+    font-size: 12px;
+}
+.stock_critique button{
+    border-radius: 14px;
+    background: var(--orange-fonce);
+    border: 1px solid var(--orange_border); 
+    color:  var(--blanc);
+    font-size: 15px; 
+    font-weight: 700;
+    height: 48px
+}
+.liste_critique {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px; 
+    overflow-y: auto;
+    padding-right: 4px;
+}
 
+.badge_nombre {
+    margin-left: auto;
+    background: var(--orange-fonce);
+    color: var(--blanc);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.aucune_alerte {
+    margin: 0;
+    font-size: 14px;
+    color: var(--orange-fonce);
+}
+
+.meteostock_critique{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* ajouter */
 .ajout-plante {
     display: grid;
     grid-template-columns: 1fr 1.7fr;
@@ -334,9 +415,6 @@ main {
     overflow: hidden;
     align-items: stretch;
 }
-
-
-
 .ajout-intro {
     padding: 35px;
     display: flex;
@@ -457,6 +535,7 @@ main {
     margin-top: 28px;
     padding-top: 22px;
     border-top: 1px solid var(--bordure);
+     gap: 10px;
 }
 
 .btn-ajouter {
@@ -469,6 +548,49 @@ main {
     color: var(--blanc);
    
 }
+#btnAnnuler{
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: var(--blanc-casse);
+    border: none;
+    color: var(--vert-foret);
+}
+
+/* dialog =========================== */
+dialog {
+  border: none;
+  padding: 0;               
+  border-radius: 18px;
+  width: min(900px);   
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+
+dialog .ajout-plante {
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+/* dialog de confirmation */
+.confirmation{
+    background-color: var(--blanc);
+   
+}
+#Annuler_supprimer{
+}
+#supprimer_plante{
+
+}
+
 
 .filtrage input::placeholder {
     color: var(--texte-secondaire);
@@ -586,7 +708,7 @@ main {
 }
 
 .stock-critique {
-    background: var(--rouge);
+    background: var( --rougecritique);
     color: var(--blanc);
     padding: 7px 11px;
     border-radius: 8px;
@@ -624,7 +746,6 @@ main {
     color: var(--rouge);
     border: 1px solid var(--rouge) !important;
 }
-
 @media (max-width: 768px) {
 
     main {
@@ -808,6 +929,14 @@ main {
     }
     #list_plante {
         grid-template-columns: repeat(1 , 1fr);
+    }
+    .meteostock_critique{
+         grid-template-columns: repeat(1,1fr);
+     }
+    .ajout-intro > p,
+    .intro-decoration,
+    .intro-icon {
+          display: none;
     }
 }
 

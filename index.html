@@ -33,7 +33,7 @@
                         <i class="fa-brands fa-pagelines"></i>
                     </div>
                     <div class="stat-info">
-                        <h4>9</h4>
+                        <h4 id="References">9</h4>
                         <p>Références</p>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                         <i class="fa-solid fa-boxes-stacked"></i>
                     </div>
                     <div class="stat-info">
-                        <h4>142</h4>
+                        <h4 id="Unites">142</h4>
                         <p>Unités en stock</p>
                     </div>
                 </div>
@@ -53,181 +53,192 @@
                         <i class="fa-solid fa-coins"></i>
                     </div>
                     <div class="stat-info">
-                        <h4>7 430 DH</h4>
+                        <h4 id="prix">7 430 DH</h4>
                         <p>Valeur totale</p>
                     </div>
                 </div>
 
             </article>
         </section>
-
-        <section class="meteo">
-
-            <article class="meteo-header">
-                <div>
-                    <h2><i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière</h2>
-                    <p>Conditions météorologiques actuelles</p>
-                </div>
-                <span class="meteo-ville">
-                    <i class="fa-solid fa-location-dot"></i>
-                    Agadir, Maroc
-                </span>
-            </article>
-
-            <article class="meteo-contenu">
-
-                <div class="temperature">
-                 
-                    <i class="fa-solid fa-sun"></i>
-                    <h3>24°C</h3>
-                    
-                    <p>Ensoleillé</p>
-                </div>
-
-                <div class="meteo-details">
-
-                    <div class="meteo-item">
-                        <i class="fa-solid fa-wind"></i>
-                        <div>
-                            <span>Vent</span>
-                            <strong>12 km/h</strong>
-                        </div>
+        <section class="meteostock_critique">
+            <article class="meteo">
+                <article class="meteo-header">
+                    <div>
+                        <h2><i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière</h2>
+                        <p>Conditions météorologiques actuelles</p>
                     </div>
-
-                    <div class="meteo-item">
-                        <i class="fa-solid fa-cloud-rain"></i>
-                        <div>
-                            <span>Pluie</span>
-                            <strong>0 mm</strong>
-                        </div>
-                    </div>
-
-                </div>
-
-            </article>
-
-            <article class="meteo-conseil">
-                <i class="fa-solid fa-leaf"></i>
-                <p>
-                    <strong>Conseil :</strong>
-                    Surveillez l'arrosage des plantes.
-                </p>
-            </article>
-
-            <article class="meteo-recherche">
-                <label for="ville">Ou saisir une autre ville</label>
-
-                <div class="meteo-input">
-                    <input type="text" id="ville" placeholder="Ex : Marrakech">
-                    <button type="button">
-                        <i class="fa-solid fa-rotate"></i>
-                        Actualiser
-                    </button>
-                </div>
-            </article>
-
-        </section>
-
-
-
-            <section class="ajout-plante">
-            <div class="ajout-intro">
-
-                <div class="intro-icon">
-                    <i class="fa-solid fa-seedling"></i>
-                </div>
-
-                <h2>Ajouter une plante</h2>
-
-                <p>
-                    Enrichissez votre pépinière avec de nouvelles plantes
-                    et gardez votre collection bien organisée.
-                </p>
-                <div class="intro-decoration">
-                    <i class="fa-solid fa-leaf"></i>
-                    <i class="fa-solid fa-seedling"></i>
-                    <i class="fa-solid fa-leaf"></i>
-                </div>
-            </div>
-            <div class="formulaire-container">
-                <div class="intro-message">
-                    <i class="fa-solid fa-leaf"></i>
-                    <span>
-                        Chaque champ est vérifié pendant la saisie.
-                        Les champs avec * sont obligatoires.
+                    <span class="meteo-ville">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Agadir, Maroc
                     </span>
-                </div>
-                <form class="form-plante">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="nom">Nom *</label>
-                            <input type="text" id="nom" placeholder="Ex : Lavande">
-                        </div>
-                         <div class="form-group">
-                            <label for="scientificName">Nom scientifique</label>
-                             <input type="text" id="scientificName">
-                         </div>
-                        <div class="form-group">
-                            <label for="quantite">Quantité *</label>
-                            <input type="number" id="quantite" placeholder="Ex : 12">
+                </article>
+
+                <article class="meteo-contenu">
+
+                    <div class="temperature">
+
+                        <i class="fa-solid fa-sun"></i>
+                        <h3>24°C</h3>
+
+                        <p>Ensoleillé</p>
+                    </div>
+
+                    <div class="meteo-details">
+
+                        <div class="meteo-item">
+                            <i class="fa-solid fa-wind"></i>
+                            <div>
+                                <span>Vent</span>
+                                <strong>12 km/h</strong>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="categorie">Catégorie *</label>
-                            <select id="categorie">
-                                <option value="">Choisir une catégorie</option>
-                                <option>Aromatique</option>
-                                <option>Succulente</option>
-                                <option>Arbre</option>
-                                <option>Fleur</option>
-                                <option>Autre</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="prix">Prix unitaire (DH) *</label>
-                            <input type="number" id="prix" placeholder="Ex : 15.50">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exposition">Exposition *</label>
-                            <select id="exposition">
-                                <option value="">Choisir l'exposition</option>
-                                <option>Plein soleil</option>
-                                <option>Mi-ombre</option>
-                                <option>Ombre</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="image">URL de l'image (optionnel)</label>
-                            <input type="url" id="image" placeholder="https://exemple.com/image.jpg">
+                        <div class="meteo-item">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                            <div>
+                                <span>Pluie</span>
+                                <strong>0 mm</strong>
+                            </div>
                         </div>
 
                     </div>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn-ajouter" id="btn-ajouter">
-                            + Ajouter la plante
+                </article>
+
+                <article class="meteo-conseil">
+                    <i class="fa-solid fa-leaf"></i>
+                    <p>
+                        <strong>Conseil :</strong>
+                        Surveillez l'arrosage des plantes.
+                    </p>
+                </article>
+
+                <article class="meteo-recherche">
+                    <label for="ville">Ou saisir une autre ville</label>
+
+                    <div class="meteo-input">
+                        <input type="text" id="ville" placeholder="Ex : Marrakech">
+                        <button type="button">
+                            <i class="fa-solid fa-rotate"></i>
+                            Actualiser
                         </button>
                     </div>
-                </form>
-            </div>
+                </article>
+
+            </article>
+            <article class="stock_critique">
+                <span class="titre_critique">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h2>Alerte stock critique</h2>
+                    <span class="badge_nombre" id="nombre_critiques">0</span>
+                </span>
+
+                <div class="liste_critique" id="liste_critique"></div>
+
+                <button type="button">Préparer le réapprovisionnement</button>
+            </article>
         </section>
 
+        <dialog id="dialogPlante">
+            <section class="ajout-plante">
+                <div class="ajout-intro">
+
+                    <div class="intro-icon">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+
+                    <h2 id="titre_modifier">Ajouter une plante</h2>
+
+                    <p id="text_modifier">
+                        Enrichissez votre pépinière avec de nouvelles plantes
+                        et gardez votre collection bien organisée.
+                    </p>
+                    <div class="intro-decoration">
+                        <i class="fa-solid fa-leaf"></i>
+                        <i class="fa-solid fa-seedling"></i>
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                </div>
+                <div class="formulaire-container">
+                    <div class="intro-message">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>
+                            Chaque champ est vérifié pendant la saisie.
+                            Les champs avec * sont obligatoires.
+                        </span>
+                    </div>
+                    <form class="form-plante">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" placeholder="Ex : Lavande">
+                            </div>
+                            <div class="form-group">
+                                <label for="scientificName">Nom scientifique</label>
+                                <input type="text" id="scientificName">
+                            </div>
+                            <div class="form-group">
+                                <label for="quantite">Quantité *</label>
+                                <input type="number" id="quantite" placeholder="Ex : 12">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="categorie">Catégorie *</label>
+                                <select id="categorie">
+                                    <option value="">Choisir une catégorie</option>
+                                    <option>Aromatique</option>
+                                    <option>Succulente</option>
+                                    <option>Arbre</option>
+                                    <option>Fleur</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="prix">Prix unitaire (DH) *</label>
+                                <input type="number" id="prix" placeholder="Ex : 15.50">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exposition">Exposition *</label>
+                                <select id="exposition">
+                                    <option value="">Choisir l'exposition</option>
+                                    <option>Plein soleil</option>
+                                    <option>Mi-ombre</option>
+                                    <option>Ombre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ima ge">URL de l'image (optionnel)</label>
+                                <input type="url" id="image" placeholder="https://exemple.com/image.jpg">
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="btnAnnuler">Annuler</button>
+                            <button type="submit" class="btn-ajouter" id="btn-ajouter">
+                                Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </dialog>
 
         <section class="affichage_plante">
             <div class="titres_tri">
-            <h2>Inventaire</h2>
-             <p>9 palantes</p>
-             </div>
+                <h2>Inventaire</h2>
+                <p>9 palantes</p>
+            </div>
             <article class="filtrage">
 
                 <input type="text" id="btn_recherche" placeholder="⌕ Rechercher une plante...">
 
                 <div class="tri">
 
-                    
+
                     <select name="categorie" id="categorie_plante">
                         <option value="">Toutes les catégories</option>
                         <option value="plantes-interieur">Plantes d'intérieur</option>
@@ -238,7 +249,7 @@
                         <option value="arbres-fruitiers">Arbres fruitiers</option>
                     </select>
 
-                    
+
                     <select name="tri" id="tri_plante">
                         <option value="">Trier par : Nom</option>
                         <option value="nom-asc">Nom (A à Z)</option>
@@ -249,21 +260,26 @@
                         <option value="stock-desc">Stock décroissant</option>
                     </select>
 
-                    <button type="button" class="btn-ajouter"  id="ouvrir_dialog">+ Nouvelle plante</button>
+                    <button type="button" class="btn-ajouter" id="ouvrir_dialog">+ Nouvelle plante</button>
 
                 </div>
 
-            </article >
+            </article>
             <article class="plantes_affecher">
-                 <div id="list_plante">
+                <div id="list_plante">
 
-                 </div>
+                </div>
 
             </article>
 
         </section>
 
-
+         <!-- <dialog id="dialog_supprimer"> -->
+            <div calsse="confirmation">
+                <button id="Annuler_supprimer">Annuler</button>
+                <button id="supprimer_plante">supprimer</button>
+            </div>
+         <!-- </dialog> -->
     </main>
     <script src="script.js"></script>
 </body>
