@@ -1,11 +1,14 @@
-const table_plante = [];
+let table_plante = [];
 let id_prochine = null;
 let idmodification = null;
+let id_supprimer = null ;
 const dialog = document.getElementById("dialogPlante");
 const btnAjouter = document.getElementById("ouvrir_dialog");
 const btnAnnuler = document.getElementById("btnAnnuler");
 const button_ajouter = document.getElementById("btn-ajouter");
-
+const dialog_confirmation = document.getElementById("dialog_supprimer");
+const Annuler_supprimer = document.getElementById("Annuler_supprimer");
+const supprimer_plante = document.getElementById("supprimer_plante");
 // la function dr recuperplante
 async function Recupererplante() {
   try {
@@ -91,7 +94,11 @@ function affichage(table) {
     const btn_supprimer = document.createElement("button");
     btn_supprimer.textContent = "Supprimer";
     btn_supprimer.classList.add("btn-supprimer");
-
+    btn_supprimer.addEventListener("click",function () {
+          dialog_confirmation.showModal();
+          id_supprimer = element.id ;
+          
+    })
     div_button.append(btn_modifier, btn_supprimer);
 
     div_titres.append(
@@ -260,7 +267,33 @@ function ajouterdid(table) {
   return String(nouveId).padStart(3, "0");
 }
 
+// confirmation de supprimer 
+Annuler_supprimer.addEventListener("click",(d)=>{
+      dialog_confirmation.close()
+})
 // la function de suprimer
-function supprimer(id) {
-    
+function supprimer(ID) {
+    const id_suprimer = table_plante.find((plante)=>{
+          return plante.id == ID ;
+    })
+    if (id_suprimer) {
+         table_plante  = table_plante.filter((plante)=>{
+                 return plante.id !== ID; 
+         })
+         
+    }
+
 }
+
+supprimer_plante.addEventListener("click", () => {
+    supprimer(id_supprimer);
+
+    affichage(table_plante);
+    statistique();
+    Stock_critique();
+
+    dialog_confirmation.close();
+    id_supprimer = null;
+
+});
+
