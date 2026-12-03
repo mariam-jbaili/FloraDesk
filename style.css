@@ -781,6 +781,24 @@ dialog .ajout-plante::-webkit-scrollbar {
     color: var(--rouge);
     border: 1px solid var(--rouge) !important;
 }
+.Aucune{
+    display: grid;
+    text-align: center;
+    background-color: var(--blanc);
+    border-radius: 16px;
+    border-color: var(--bordure);   
+}
+.Aucune h3{
+   color: var(--texte-principal);
+}
+.Aucune p{
+   color: var(--texte-secondaire);
+}
+.fa-magnifying-glass {
+    color: var(--texte-principal);
+    margin-top: 30px;
+    font-size: 24px;   
+}
 @media (max-width: 768px) {
 
     main {

@@ -9,6 +9,32 @@ const button_ajouter = document.getElementById("btn-ajouter");
 const dialog_confirmation = document.getElementById("dialog_supprimer");
 const Annuler_supprimer = document.getElementById("Annuler_supprimer");
 const supprimer_plante = document.getElementById("supprimer_plante");
+const button_recherche = document.getElementById("btn_recherche");
+const categorie_plante= document.getElementById("categorie_plante")
+const tri_plante = document.getElementById("tri_plante");
+// Regex
+const nomregex = /^[a-zA-ZÀ-ÿ\s'-]{3,30}$/;
+const regexScientifique = /^[a-zA-ZÀ-ÿ\s-]{3,50}$/;
+const regexPrix = /^\d+(\.\d{1,2})?$/;
+const regexQuantite = /^[0-9]\d*$/;
+const regexImage = /^https?:\/\/.+/;
+
+
+
+const inputNom = document.getElementById("nom");
+const inputScientifique = document.getElementById("scientificName");
+const inputPrix = document.getElementById("prix");
+const inputQuantite = document.getElementById("quantite");
+const inputImage = document.getElementById("image");
+   
+
+const erreurNom = document.getElementById("Ereur_nom");
+const erreurScientifique = document.getElementById("Ereur_nomscientifique");
+const erreurPrix = document.getElementById("Ereur_prix");
+const erreurQuantite = document.getElementById("Ereur_quantite");
+const erreurImage = document.getElementById("Erreur_image");
+
+
 // la function dr recuperplante
 async function Recupererplante() {
   try {
@@ -115,101 +141,6 @@ function affichage(table) {
     list_plante.append(div_carte);
   });
 }
-// Regex
-const nomregex = /^[a-zA-ZÀ-ÿ\s'-]{3,30}$/;
-const regexScientifique = /^[a-zA-ZÀ-ÿ\s-]{3,50}$/;
-const regexPrix = /^\d+(\.\d{1,2})?$/;
-const regexQuantite = /^[0-9]\d*$/;
-const regexImage = /^https?:\/\/.+/;
-
-
-
-const inputNom = document.getElementById("nom");
-const inputScientifique = document.getElementById("scientificName");
-const inputPrix = document.getElementById("prix");
-const inputQuantite = document.getElementById("quantite");
-const inputImage = document.getElementById("image");
-   
-
-const erreurNom = document.getElementById("Ereur_nom");
-const erreurScientifique = document.getElementById("Ereur_nomscientifique");
-const erreurPrix = document.getElementById("Ereur_prix");
-const erreurQuantite = document.getElementById("Ereur_quantite");
-const erreurImage = document.getElementById("Erreur_image");
-
-
-
-inputNom.addEventListener("input", function () {
-    const nom = inputNom.value.trim();
-
-    if (nom === "") {
-        erreurNom.textContent = "";
-    } else if (!nomregex.test(nom)) {
-        erreurNom.textContent = "Le nom doit contenir entre 3 et 30 caractères.";
-    } else {
-        erreurNom.textContent = "";
-    }
-});
-
-
-
-inputScientifique.addEventListener("input", function () {
-    const scientifique = inputScientifique.value.trim();
-
-    if (scientifique === "") {
-        erreurScientifique.textContent = "";
-    } else if (!regexScientifique.test(scientifique)) {
-        erreurScientifique.textContent = "Le nom scientifique doit contenir entre 3 et 50 caractères.";
-    } else {
-        erreurScientifique.textContent = "";
-    }
-});
-
-
-
-inputPrix.addEventListener("input", function () {
-    const prix = inputPrix.value.trim();
-
-    if (prix === "") {
-        erreurPrix.textContent = "";
-    } else if (!regexPrix.test(prix) || Number(prix) <= 0) {
-        erreurPrix.textContent = "Veuillez saisir un prix supérieur à 0.";
-    } else {
-        erreurPrix.textContent = "";
-    }
-});
-
-
-
-inputQuantite.addEventListener("input", function () {
-    const quantite = inputQuantite.value.trim();
-
-    if (quantite === "") {
-        erreurQuantite.textContent = "";
-    } else if (!regexQuantite.test(quantite)) {
-        erreurQuantite.textContent = "La quantité doit être un nombre entier positif.";
-    } else {
-        erreurQuantite.textContent = "";
-    }
-});
-
-
-
-inputImage.addEventListener("input", function () {
-    const image = inputImage.value.trim();
-
-    if (image === "") {
-        erreurImage.textContent = "";
-    } else if (!regexImage.test(image)) {
-        erreurImage.textContent = "Veuillez saisir une URL valide.";
-    } else {
-        erreurImage.textContent = "";
-    }
-});
-
-
-
-
 //   la function d ajouter
 function ajouter() {
   const form = document.querySelector(".form-plante");
@@ -273,7 +204,6 @@ function ajouter() {
 
 }
 // validation de form 
-
 function validation(nom, scientificName, quantite, prix ,image) {
 
   erreurNom.textContent = "";
@@ -309,8 +239,6 @@ function validation(nom, scientificName, quantite, prix ,image) {
 
   return true;
 }
-
-
 // la modification
 function modification(plante) {
   document.getElementById("nom").value = plante.name;
@@ -328,19 +256,6 @@ function modification(plante) {
 
   idmodification = plante.id;
 }
-
-btnAjouter.addEventListener("click", () => {
-  dialog.showModal();
-});
-btnAnnuler.addEventListener("click", () => {
-  dialog.close();
-});
-
-button_ajouter.addEventListener("click", function (event) {
-  event.preventDefault();
-  ajouter();
-});
-
 // la fonction  de statistique
 function statistique() {
   const quantity = document.getElementById("Unites");
@@ -413,10 +328,7 @@ function ajouterdid(table) {
   return String(nouveId).padStart(3, "0");
 }
 
-// confirmation de supprimer 
-Annuler_supprimer.addEventListener("click",(d)=>{
-      dialog_confirmation.close()
-})
+
 // la function de suprimer
 function supprimer(ID) {
     const id_suprimer = table_plante.find((plante)=>{
@@ -430,7 +342,107 @@ function supprimer(ID) {
     }
 
 }
+// la fonction d filtrage 
+function Rechrche() {
+    
+   let filtrage = table_plante.filter((plante)=> {
+                        let nom = plante.name.toLowerCase();
+                        let nomScientifique = plante.scientificName.toLowerCase();
+                        let valeur = button_recherche.value.toLowerCase();
+        let rechrche = nom.includes(valeur)||
+                       nomScientifique.includes(valeur) || 
+                       valeur =="" ;
+           let tri_category =      categorie_plante.value == "" ||  plante.category == categorie_plante.value;
+            return  rechrche && tri_category ;
 
+   })
+        switch (tri_plante.value) {
+            case "nom-asc":
+                  filtrage.sort((a , b) => a.name.localeCompare(b.name));
+                break;
+            case "nom-desc" :
+                filtrage.sort((a , b) => b.name.localeCompare(a.name));
+                break
+            case "prix-asc":
+                filtrage.sort((a , b) => b.price - a.price);
+                 break
+           case "prix-desc":
+                filtrage.sort((a , b) => a.price - b.price);
+                 break
+           case "stock-asc":
+                filtrage.sort((a , b) => b.quantity - a.quantity);
+                 break
+           case "stock-desc":
+                filtrage.sort((a , b) => a.quantity - b.quantity);
+                 break
+            default:
+                break;
+        }
+       affichage(filtrage) 
+   }
+tri_plante.addEventListener("change",Rechrche)
+button_recherche.addEventListener("input" ,Rechrche)
+categorie_plante.addEventListener("change",Rechrche)
+// confirmation de supprimer 
+Annuler_supprimer.addEventListener("click",(d)=>{
+      dialog_confirmation.close()
+})
+inputNom.addEventListener("input", function () {
+    const nom = inputNom.value.trim();
+
+    if (nom === "") {
+        erreurNom.textContent = "";
+    } else if (!nomregex.test(nom)) {
+        erreurNom.textContent = "Le nom doit contenir entre 3 et 30 caractères.";
+    } else {
+        erreurNom.textContent = "";
+    }
+});
+
+inputScientifique.addEventListener("input", function () {
+    const scientifique = inputScientifique.value.trim();
+
+    if (scientifique === "") {
+        erreurScientifique.textContent = "";
+    } else if (!regexScientifique.test(scientifique)) {
+        erreurScientifique.textContent = "Le nom scientifique doit contenir entre 3 et 50 caractères.";
+    } else {
+        erreurScientifique.textContent = "";
+    }
+});
+inputPrix.addEventListener("input", function () {
+    const prix = inputPrix.value.trim();
+
+    if (prix === "") {
+        erreurPrix.textContent = "";
+    } else if (!regexPrix.test(prix) || Number(prix) <= 0) {
+        erreurPrix.textContent = "Veuillez saisir un prix supérieur à 0.";
+    } else {
+        erreurPrix.textContent = "";
+    }
+});
+inputQuantite.addEventListener("input", function () {
+    const quantite = inputQuantite.value.trim();
+
+    if (quantite === "") {
+        erreurQuantite.textContent = "";
+    } else if (!regexQuantite.test(quantite)) {
+        erreurQuantite.textContent = "La quantité doit être un nombre entier positif.";
+    } else {
+        erreurQuantite.textContent = "";
+    }
+});
+inputImage.addEventListener("input", function () {
+    const image = inputImage.value.trim();
+
+    if (image === "") {
+        erreurImage.textContent = "";
+    } else if (!regexImage.test(image)) {
+        erreurImage.textContent = "Veuillez saisir une URL valide.";
+    } else {
+        erreurImage.textContent = "";
+    }
+});
 supprimer_plante.addEventListener("click", () => {
     supprimer(id_supprimer);
 
@@ -441,6 +453,16 @@ supprimer_plante.addEventListener("click", () => {
     dialog_confirmation.close();
     id_supprimer = null;
 
+});
+btnAjouter.addEventListener("click", () => {
+  dialog.showModal();
+});
+btnAnnuler.addEventListener("click", () => {
+  dialog.close();
+});
+button_ajouter.addEventListener("click", function (event) {
+  event.preventDefault();
+  ajouter();
 });
 
 

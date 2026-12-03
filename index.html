@@ -1,26 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
     <title>FloraDesk</title>
 </head>
 
 <body>
     <header>
         <div class="logo">
-            <h3> ❀ FloraDesk</h3>
+            <h3>❀ FloraDesk</h3>
             <p>Pépinière intelligente</p>
         </div>
-
     </header>
     <main>
         <section>
             <article class="titremain">
-                <img src="assets/Logo de plante en pot vert sauge.png" alt="Illustration d'une plante">
+                <img src="assets/Logo de plante en pot vert sauge.png" alt="Illustration d'une plante" />
                 <div>
                     <h1>Bienvenue sur FloraDesk !</h1>
                     <p>Gérez votre pépinière facilement</p>
@@ -57,14 +56,15 @@
                         <p>Valeur totale</p>
                     </div>
                 </div>
-
             </article>
         </section>
         <section class="meteostock_critique">
             <article class="meteo">
                 <article class="meteo-header">
                     <div>
-                        <h2><i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière</h2>
+                        <h2>
+                            <i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière
+                        </h2>
                         <p>Conditions météorologiques actuelles</p>
                     </div>
                     <span class="meteo-ville">
@@ -74,9 +74,7 @@
                 </article>
 
                 <article class="meteo-contenu">
-
                     <div class="temperature">
-
                         <i class="fa-solid fa-sun"></i>
                         <h3>24°C</h3>
 
@@ -84,7 +82,6 @@
                     </div>
 
                     <div class="meteo-details">
-
                         <div class="meteo-item">
                             <i class="fa-solid fa-wind"></i>
                             <div>
@@ -100,9 +97,7 @@
                                 <strong>0 mm</strong>
                             </div>
                         </div>
-
                     </div>
-
                 </article>
 
                 <article class="meteo-conseil">
@@ -117,14 +112,13 @@
                     <label for="ville">Ou saisir une autre ville</label>
 
                     <div class="meteo-input">
-                        <input type="text" id="ville" placeholder="Ex : Marrakech">
+                        <input type="text" id="ville" placeholder="Ex : Marrakech" />
                         <button type="button">
                             <i class="fa-solid fa-rotate"></i>
                             Actualiser
                         </button>
                     </div>
                 </article>
-
             </article>
             <article class="stock_critique">
                 <span class="titre_critique">
@@ -142,7 +136,6 @@
         <dialog id="dialogPlante">
             <section class="ajout-plante">
                 <div class="ajout-intro">
-
                     <div class="intro-icon">
                         <i class="fa-solid fa-seedling"></i>
                     </div>
@@ -150,8 +143,8 @@
                     <h2 id="titre_modifier">Ajouter une plante</h2>
 
                     <p id="text_modifier">
-                        Enrichissez votre pépinière avec de nouvelles plantes
-                        et gardez votre collection bien organisée.
+                        Enrichissez votre pépinière avec de nouvelles plantes et gardez
+                        votre collection bien organisée.
                     </p>
                     <div class="intro-decoration">
                         <i class="fa-solid fa-leaf"></i>
@@ -163,25 +156,25 @@
                     <div class="intro-message">
                         <i class="fa-solid fa-leaf"></i>
                         <span>
-                            Chaque champ est vérifié pendant la saisie.
-                            Les champs avec * sont obligatoires.
+                            Chaque champ est vérifié pendant la saisie. Les champs avec *
+                            sont obligatoires.
                         </span>
                     </div>
                     <form class="form-plante">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="nom">Nom *</label>
-                                <input type="text" id="nom" placeholder="Ex : Lavande">
+                                <input type="text" id="nom" placeholder="Ex : Lavande" />
                                 <p class="ereur" id="Ereur_nom"></p>
                             </div>
                             <div class="form-group">
                                 <label for="scientificName">Nom scientifique</label>
-                                <input type="text" id="scientificName">
+                                <input type="text" id="scientificName" />
                                 <p class="ereur" id="Ereur_nomscientifique"></p>
                             </div>
                             <div class="form-group">
                                 <label for="quantite">Quantité *</label>
-                                <input type="number" id="quantite" placeholder="Ex : 12">
+                                <input type="number" id="quantite" placeholder="Ex : 12" />
                                 <p class="ereur" id="Ereur_quantite"></p>
                             </div>
 
@@ -189,18 +182,20 @@
                                 <label for="categorie">Catégorie *</label>
                                 <select id="categorie">
                                     <option value="">Choisir une catégorie</option>
-                                    <option>Aromatique</option>
-                                    <option>Succulente</option>
-                                    <option>Arbre</option>
-                                    <option>Fleur</option>
-                                    <option>Autre</option>
+                                    <option>Plantes d'intérieur</option>
+                                    <option>Plantes d'extérieur</option>
+                                    <option>Plantes aromatiques</option>
+                                    <option>Plantes grasses</option>
+                                    <option>Plantes fleuries</option>
+                                    <option>Arbres fruitiers</option>
+                                    <option >autre</option>
                                 </select>
                                 <p class="ereur" id="Ereur_categorie"></p>
                             </div>
 
                             <div class="form-group">
                                 <label for="prix">Prix unitaire (DH) *</label>
-                                <input type="number" id="prix" placeholder="Ex : 15.50">
+                                <input type="number" id="prix" placeholder="Ex : 15.50" />
                                 <p class="ereur" id="Ereur_prix"></p>
                             </div>
 
@@ -217,10 +212,9 @@
 
                             <div class="form-group">
                                 <label for="ima ge">URL de l'image (optionnel)</label>
-                                <input type="url" id="image" placeholder="https://exemple.com/image.jpg">
+                                <input type="url" id="image" placeholder="https://exemple.com/image.jpg" />
                                 <p class="ereur" id="Erreur_image"></p>
                             </div>
-
                         </div>
 
                         <div class="form-actions">
@@ -240,25 +234,21 @@
                 <p>9 palantes</p>
             </div>
             <article class="filtrage">
-
-                <input type="text" id="btn_recherche" placeholder="⌕ Rechercher une plante...">
+                <input type="text" id="btn_recherche" placeholder="⌕ Rechercher une plante..." />
 
                 <div class="tri">
-
-
                     <select name="categorie" id="categorie_plante">
                         <option value="">Toutes les catégories</option>
-                        <option value="plantes-interieur">Plantes d'intérieur</option>
-                        <option value="plantes-exterieur">Plantes d'extérieur</option>
-                        <option value="plantes-aromatiques">Plantes aromatiques</option>
-                        <option value="plantes-grasses">Plantes grasses</option>
-                        <option value="plantes-fleuries">Plantes fleuries</option>
-                        <option value="arbres-fruitiers">Arbres fruitiers</option>
+                        <option value="Plante d'intérieur">Plantes d'intérieur</option>
+                        <option value="Plante d'extérieur">Plantes d'extérieur</option>
+                        <option value="Aromatique">Plantes aromatiques</option>
+                        <option value="Succulente">Plantes grasses</option>
+                        <option value="Plante ornementale">Plantes fleuries</option>
+                        <option value="Arbre fruitier">Arbres fruitiers</option>
                     </select>
 
-
                     <select name="tri" id="tri_plante">
-                        <option value="">Trier par : Nom</option>
+                        <option value="">Trier par : Tous</option>
                         <option value="nom-asc">Nom (A à Z)</option>
                         <option value="nom-desc">Nom (Z à A)</option>
                         <option value="prix-asc">Prix croissant</option>
@@ -267,27 +257,28 @@
                         <option value="stock-desc">Stock décroissant</option>
                     </select>
 
-                    <button type="button" class="btn-ajouter" id="ouvrir_dialog">+ Nouvelle plante</button>
-
+                    <button type="button" class="btn-ajouter" id="ouvrir_dialog">
+                        + Nouvelle plante
+                    </button>
                 </div>
-
             </article>
             <article class="plantes_affecher">
-                <div id="list_plante">
-
-                </div>
-
+                <div id="list_plante"></div>
             </article>
-
         </section>
 
-         <dialog id="dialog_supprimer">
+        <dialog id="dialog_supprimer">
             <div calsse="confirmation">
-                <h2>Tu veux suprimer la plante? </h2>
+                <h2>Tu veux suprimer la plante?</h2>
                 <button id="Annuler_supprimer">Annuler</button>
                 <button id="supprimer_plante">supprimer</button>
             </div>
-         </dialog>
+        </dialog>
+        <div class="Aucune">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h3>Aucune plante trouvée</h3>
+            <p>Essayez un autre mot-clé.</p>
+        </div>
     </main>
     <script src="script.js"></script>
 </body>
