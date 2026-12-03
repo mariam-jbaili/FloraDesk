@@ -115,6 +115,100 @@ function affichage(table) {
     list_plante.append(div_carte);
   });
 }
+// Regex
+const nomregex = /^[a-zA-ZÀ-ÿ\s'-]{3,30}$/;
+const regexScientifique = /^[a-zA-ZÀ-ÿ\s-]{3,50}$/;
+const regexPrix = /^\d+(\.\d{1,2})?$/;
+const regexQuantite = /^[0-9]\d*$/;
+const regexImage = /^https?:\/\/.+/;
+
+
+
+const inputNom = document.getElementById("nom");
+const inputScientifique = document.getElementById("scientificName");
+const inputPrix = document.getElementById("prix");
+const inputQuantite = document.getElementById("quantite");
+const inputImage = document.getElementById("image");
+   
+
+const erreurNom = document.getElementById("Ereur_nom");
+const erreurScientifique = document.getElementById("Ereur_nomscientifique");
+const erreurPrix = document.getElementById("Ereur_prix");
+const erreurQuantite = document.getElementById("Ereur_quantite");
+const erreurImage = document.getElementById("Erreur_image");
+
+
+
+inputNom.addEventListener("input", function () {
+    const nom = inputNom.value.trim();
+
+    if (nom === "") {
+        erreurNom.textContent = "";
+    } else if (!nomregex.test(nom)) {
+        erreurNom.textContent = "Le nom doit contenir entre 3 et 30 caractères.";
+    } else {
+        erreurNom.textContent = "";
+    }
+});
+
+
+
+inputScientifique.addEventListener("input", function () {
+    const scientifique = inputScientifique.value.trim();
+
+    if (scientifique === "") {
+        erreurScientifique.textContent = "";
+    } else if (!regexScientifique.test(scientifique)) {
+        erreurScientifique.textContent = "Le nom scientifique doit contenir entre 3 et 50 caractères.";
+    } else {
+        erreurScientifique.textContent = "";
+    }
+});
+
+
+
+inputPrix.addEventListener("input", function () {
+    const prix = inputPrix.value.trim();
+
+    if (prix === "") {
+        erreurPrix.textContent = "";
+    } else if (!regexPrix.test(prix) || Number(prix) <= 0) {
+        erreurPrix.textContent = "Veuillez saisir un prix supérieur à 0.";
+    } else {
+        erreurPrix.textContent = "";
+    }
+});
+
+
+
+inputQuantite.addEventListener("input", function () {
+    const quantite = inputQuantite.value.trim();
+
+    if (quantite === "") {
+        erreurQuantite.textContent = "";
+    } else if (!regexQuantite.test(quantite)) {
+        erreurQuantite.textContent = "La quantité doit être un nombre entier positif.";
+    } else {
+        erreurQuantite.textContent = "";
+    }
+});
+
+
+
+inputImage.addEventListener("input", function () {
+    const image = inputImage.value.trim();
+
+    if (image === "") {
+        erreurImage.textContent = "";
+    } else if (!regexImage.test(image)) {
+        erreurImage.textContent = "Veuillez saisir une URL valide.";
+    } else {
+        erreurImage.textContent = "";
+    }
+});
+
+
+
 
 //   la function d ajouter
 function ajouter() {
@@ -126,19 +220,28 @@ function ajouter() {
   const exposition = document.querySelector("#exposition").value;
   const quantite = document.querySelector("#quantite").value;
   const scientificName = document.querySelector("#scientificName").value;
+  
+    
+    
+ 
+      if (!validation(nom, scientificName, quantite, prix,image)) {
+        return;
+      }
+
   if (idmodification == null) {
     let ida = ajouterdid(table_plante);
 
     const plante_ajouter = {
-      name: nom,
+      name: nom,  // 
       scientificName: scientificName,
-      category: category,
+      category: category, 
       exposition: exposition,
-      price: prix,
-      quantity: quantite,
+      price: Number(prix) ,
+      quantity: Number(quantite) ,
       image: image,
       id: `plt-${ida}`,
     };
+    console.log("prix type",typeof prix);
     table_plante.push(plante_ajouter);
   } else {
     const plante = table_plante.find(function (d) {
@@ -149,18 +252,64 @@ function ajouter() {
         (plante.scientificName = scientificName),
         (plante.category = category),
         (plante.exposition = exposition),
-        (plante.price = prix),
-        (plante.quantity = quantite),
+        (plante.price = Number(prix)),
+        (plante.quantity =Number(quantite) ),
         (plante.image = image));
     }
-    idmodification = null;
+     idmodification = null; 
   }
-
+  console.log("prix type",typeof prix);
   form.reset();
   console.log(table_plante);
   dialog.close();
   affichage(table_plante);
+  statistique();
+  Stock_critique();
+  erreurNom.textContent = "";
+  erreurScientifique.textContent = "";
+  erreurQuantite.textContent = "";
+  erreurPrix.textContent = "";
+  erreurImage.textContent = "";
+
 }
+// validation de form 
+
+function validation(nom, scientificName, quantite, prix ,image) {
+
+  erreurNom.textContent = "";
+  erreurScientifique.textContent = "";
+  erreurQuantite.textContent = "";
+  erreurPrix.textContent = "";
+  erreurImage.textContent = "";
+
+
+  if (!nomregex.test(nom)) {
+    erreurNom.textContent = "Le nom est invalide";
+    return false;
+  }
+
+  if (!regexScientifique.test(scientificName)) {
+    erreurScientifique.textContent = "Le nom scientifique est invalide";
+    return false;
+  }
+
+  if (!regexQuantite.test(quantite)) {
+    erreurQuantite.textContent = "La quantité est invalide";
+    return false;
+  }
+
+  if (!regexPrix.test(prix) || Number(prix) <= 0) {
+    erreurPrix.textContent = "Le prix est invalide";
+    return false;
+  }
+  if (image !== "" && !regexImage.test(image)) {
+     erreurImage.textContent = "Veuillez saisir une URL valide.";
+     return false;
+  }
+
+  return true;
+}
+
 
 // la modification
 function modification(plante) {
@@ -186,9 +335,6 @@ btnAjouter.addEventListener("click", () => {
 btnAnnuler.addEventListener("click", () => {
   dialog.close();
 });
-dialog.addEventListener("click", (e) => {
-  if (e.target === dialog) dialog.close();
-});
 
 button_ajouter.addEventListener("click", function (event) {
   event.preventDefault();
@@ -198,7 +344,7 @@ button_ajouter.addEventListener("click", function (event) {
 // la fonction  de statistique
 function statistique() {
   const quantity = document.getElementById("Unites");
-  const prix = document.getElementById("prix");
+  const prix = document.getElementById("prixtotale");
   const References = document.getElementById("References");
 
   const prix_total = table_plante.reduce((total, plante) => {
@@ -296,4 +442,5 @@ supprimer_plante.addEventListener("click", () => {
     id_supprimer = null;
 
 });
+
 
