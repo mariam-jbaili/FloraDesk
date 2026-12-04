@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8" />
@@ -69,14 +69,14 @@
                     </div>
                     <span class="meteo-ville">
                         <i class="fa-solid fa-location-dot" ></i>
-                        <p class="ville-meteo">Agadir, Maroc</p>
+                        <p class="ville-meteo">--</p>
                     </span>
                 </article>
 
                 <article class="meteo-contenu">
                     <div class="temperature" >
                         <i class="fa-solid fa-sun"></i>
-                        <h3 id="temperature">24°C</h3>
+                        <h3 id="temperature">--°C</h3>
                     </div>
 
                     <div class="meteo-details">
@@ -84,7 +84,7 @@
                             <i class="fa-solid fa-wind"></i>
                             <div>
                                 <span >Vent</span>
-                                <strong id="vent">12 km/h</strong>
+                                <strong id="vent">--km/h</strong>
                             </div>
                         </div>
 
@@ -92,29 +92,31 @@
                             <i class="fa-solid fa-cloud-rain"></i>
                             <div>
                                 <span>Pluie</span>
-                                <strong id="pluie">0 mm</strong>
+                                <strong id="pluie"> -- mm</strong>
                             </div>
                         </div>
                     </div>
+                    
                 </article>
 
                 <article class="meteo-conseil">
                     <i class="fa-solid fa-leaf"></i>
                     <p>
-                        <strong>Conseil :</strong>
-                        Surveillez l'arrosage des plantes.
+        
+                        <strong id="Conseil">Surveillez l'arrosage des plantes.</strong>
+                        
                     </p>
                 </article>
 
                 <article class="meteo-recherche">
-                    <label for="ville">Ou saisir une autre ville</label>
-
+                    <label for="ville" id="message-meteo">Veuillez saisir une ville.</label>
                     <div class="meteo-input">
                         <input type="text" id="ville" placeholder="Ex : Marrakech" />
-                        <button type="button">
+                        <button type="button" id="actualiser_meteo">
                             <i class="fa-solid fa-rotate"></i>
                             Actualiser
                         </button>
+                        <p id="message-meteo" role="status"></p>
                     </div>
                 </article>
             </article>
@@ -127,7 +129,7 @@
 
                 <div class="liste_critique" id="liste_critique"></div>
 
-                <button type="button">Préparer le réapprovisionnement</button>
+                
             </article>
         </section>
 
@@ -166,7 +168,7 @@
                                 <p class="ereur" id="Ereur_nom"></p>
                             </div>
                             <div class="form-group">
-                                <label for="scientificName">Nom scientifique</label>
+                                <label for="scientificName">Nom scientifique *</label>
                                 <input type="text" id="scientificName" />
                                 <p class="ereur" id="Ereur_nomscientifique"></p>
                             </div>
@@ -209,7 +211,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="ima ge">URL de l'image (optionnel)</label>
+                                <label for="image">URL de l'image (optionnel)</label>
                                 <input type="url" id="image" placeholder="https://exemple.com/image.jpg" />
                                 <p class="ereur" id="Erreur_image"></p>
                             </div>
@@ -229,7 +231,7 @@
         <section class="affichage_plante">
             <div class="titres_tri">
                 <h2>Inventaire</h2>
-                <p>9 palantes</p>
+                <p id="nombreblante">9 palantes</p>
             </div>
             <article class="filtrage">
                 <input type="text" id="btn_recherche" placeholder="⌕ Rechercher une plante..." />
@@ -254,7 +256,7 @@
                         <option value="stock-asc">Stock croissant</option>
                         <option value="stock-desc">Stock décroissant</option>
                     </select>
-
+                     <button type="button"  id="reset_filtre">Réinitialiser</button>
                     <button type="button" class="btn-ajouter" id="ouvrir_dialog">
                         + Nouvelle plante
                     </button>
@@ -271,7 +273,7 @@
         </section>
 
         <dialog id="dialog_supprimer">
-            <div calsse="confirmation">
+            <div class="confirmation">
                 <h2>Tu veux suprimer la plante?</h2>
                 <button id="Annuler_supprimer">Annuler</button>
                 <button id="supprimer_plante">supprimer</button>
@@ -279,6 +281,9 @@
         </dialog>
 
     </main>
+    <footer>
+        <p class="footerp" >FloraDesk · Gestion de pépinière et météo agricole</p>   
+    </footer>
     <script src="script.js"></script>
     <script src="data.js"></script>
 </body>

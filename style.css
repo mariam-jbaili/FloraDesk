@@ -247,7 +247,7 @@ main {
     font-size: 20px;
 }
 
-.meteo-conseil p {
+.meteo-conseil  p strong{
     color: var(--texte-principal);
     font-size: 13px;
     margin: 0;
@@ -300,6 +300,29 @@ main {
     background-color: var(--vert-fonce);
 }
 
+#message-meteo {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+#message-meteo.erreur {
+    color: var(--rouge);
+    background: #fff0ed;
+    border: 1px solid var(--rouge);
+    padding: 10px 12px;
+    border-radius: 9px;
+}
+
+
+#message-meteo.chargement {
+    color: var(--texte-secondaire);
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
 .stock_critique{
     background-color: var(--orange_sauge);
     border: 1px solid var(--orange_border); 
@@ -337,15 +360,7 @@ main {
     color: var(--orange-fonce);
     font-size: 12px;
 }
-.stock_critique button{
-    border-radius: 14px;
-    background: var(--orange-fonce);
-    border: 1px solid var(--orange_border); 
-    color:  var(--blanc);
-    font-size: 15px; 
-    font-weight: 700;
-    height: 48px
-}
+
 .liste_critique {
     display: flex;
     flex-direction: column;
@@ -618,18 +633,43 @@ dialog .ajout-plante::-webkit-scrollbar {
     outline: none;
    
 }
+#reset_filtre {
+    padding: 12px 18px;
+    border: 1px solid var(--vert-foret);
+    border-radius: 9px;
+    background-color: var(--blanc);
+    color: var(--vert-foret);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
 
+#reset_filtre:hover {
+    background-color: var(--vert-foret);
+    color: var(--blanc);
+}
 .tri {
      margin-top: 10px;
      display: grid;
-     grid-template-columns: repeat(3 , 1fr);
-     gap: 10px;
+     grid-template-columns: repeat(4 , 1fr);
+    gap: 10px;
+    align-items: center;
+}
+.tri select,
+.tri button {
+    min-width: 0;
+    width: 100%;
 }
 .titres_tri h2{
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
     font-size: 26px;
     color: var(--vert-foret);
     margin: 0 0 14px;
-    line-height: 1.4;
+    
 }
 .titres_tri p{
     color: var(--texte-secondaire);
@@ -639,6 +679,11 @@ dialog .ajout-plante::-webkit-scrollbar {
     grid-template-columns: repeat(2 , 1fr);
 }
 
+
+.plantes_affecher{
+    margin-top: 15px;
+    
+}
 
 #list_plante {
     display: grid;
@@ -668,14 +713,38 @@ dialog .ajout-plante::-webkit-scrollbar {
     gap: 9px;
 }
 
+.div_badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
 .category-plante {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
     background: var(--vert-clair);
     color: var(--vert-foret);
     padding: 6px 11px;
     border-radius: 20px;
     font-size: 12px;
-    
 }
+
+.stock-critique {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    background: var(--rougecritique);
+    color: var(--blanc);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 
 .div_titres h3 {
     color: var(--vert-foret);
@@ -716,17 +785,6 @@ dialog .ajout-plante::-webkit-scrollbar {
     padding: 6px 10px;
     border-radius: 8px;
 }
-
-.stock-critique {
-    background: var( --rougecritique);
-    color: var(--blanc);
-    padding: 7px 11px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    
-}
-
 .div_button {
     display: flex;
     gap: 10px;
@@ -779,6 +837,18 @@ dialog .ajout-plante::-webkit-scrollbar {
     margin-top: 30px;
     font-size: 24px;   
 }
+footer{
+    display: flex;
+    background-color: var(--vert-foret);
+    color: var(--blanc);
+    width: 100%;
+    padding: 15px 40px;
+    justify-content: center;
+}
+footer p{
+    font-size: 13px;   
+}
+
 @media (max-width: 768px) {
 
     main {
