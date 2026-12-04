@@ -68,25 +68,23 @@
                         <p>Conditions météorologiques actuelles</p>
                     </div>
                     <span class="meteo-ville">
-                        <i class="fa-solid fa-location-dot"></i>
-                        Agadir, Maroc
+                        <i class="fa-solid fa-location-dot" ></i>
+                        <p class="ville-meteo">Agadir, Maroc</p>
                     </span>
                 </article>
 
                 <article class="meteo-contenu">
-                    <div class="temperature">
+                    <div class="temperature" >
                         <i class="fa-solid fa-sun"></i>
-                        <h3>24°C</h3>
-
-                        <p>Ensoleillé</p>
+                        <h3 id="temperature">24°C</h3>
                     </div>
 
                     <div class="meteo-details">
                         <div class="meteo-item">
                             <i class="fa-solid fa-wind"></i>
                             <div>
-                                <span>Vent</span>
-                                <strong>12 km/h</strong>
+                                <span >Vent</span>
+                                <strong id="vent">12 km/h</strong>
                             </div>
                         </div>
 
@@ -94,7 +92,7 @@
                             <i class="fa-solid fa-cloud-rain"></i>
                             <div>
                                 <span>Pluie</span>
-                                <strong>0 mm</strong>
+                                <strong id="pluie">0 mm</strong>
                             </div>
                         </div>
                     </div>
@@ -188,7 +186,7 @@
                                     <option>Plantes grasses</option>
                                     <option>Plantes fleuries</option>
                                     <option>Arbres fruitiers</option>
-                                    <option >autre</option>
+                                    <option>autre</option>
                                 </select>
                                 <p class="ereur" id="Ereur_categorie"></p>
                             </div>
@@ -264,6 +262,11 @@
             </article>
             <article class="plantes_affecher">
                 <div id="list_plante"></div>
+                <div class="Aucune">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>Aucune plante trouvée</h3>
+                    <p>Essayez un autre mot-clé.</p>
+                </div>
             </article>
         </section>
 
@@ -274,13 +277,10 @@
                 <button id="supprimer_plante">supprimer</button>
             </div>
         </dialog>
-        <div class="Aucune">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <h3>Aucune plante trouvée</h3>
-            <p>Essayez un autre mot-clé.</p>
-        </div>
+
     </main>
     <script src="script.js"></script>
+    <script src="data.js"></script>
 </body>
 
 </html>

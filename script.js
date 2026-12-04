@@ -1,7 +1,7 @@
 let table_plante = [];
 let id_prochine = null;
 let idmodification = null;
-let id_supprimer = null ;
+let id_supprimer = null;
 const dialog = document.getElementById("dialogPlante");
 const btnAjouter = document.getElementById("ouvrir_dialog");
 const btnAnnuler = document.getElementById("btnAnnuler");
@@ -10,8 +10,11 @@ const dialog_confirmation = document.getElementById("dialog_supprimer");
 const Annuler_supprimer = document.getElementById("Annuler_supprimer");
 const supprimer_plante = document.getElementById("supprimer_plante");
 const button_recherche = document.getElementById("btn_recherche");
-const categorie_plante= document.getElementById("categorie_plante")
+const categorie_plante = document.getElementById("categorie_plante");
 const tri_plante = document.getElementById("tri_plante");
+const titre_modifier = document.getElementById("titre_modifier");
+const text_modifier = document.getElementById("text_modifier");
+const form = document.querySelector(".form-plante");
 // Regex
 const nomregex = /^[a-zA-ZÀ-ÿ\s'-]{3,30}$/;
 const regexScientifique = /^[a-zA-ZÀ-ÿ\s-]{3,50}$/;
@@ -19,14 +22,11 @@ const regexPrix = /^\d+(\.\d{1,2})?$/;
 const regexQuantite = /^[0-9]\d*$/;
 const regexImage = /^https?:\/\/.+/;
 
-
-
 const inputNom = document.getElementById("nom");
 const inputScientifique = document.getElementById("scientificName");
 const inputPrix = document.getElementById("prix");
 const inputQuantite = document.getElementById("quantite");
 const inputImage = document.getElementById("image");
-   
 
 const erreurNom = document.getElementById("Ereur_nom");
 const erreurScientifique = document.getElementById("Ereur_nomscientifique");
@@ -34,12 +34,11 @@ const erreurPrix = document.getElementById("Ereur_prix");
 const erreurQuantite = document.getElementById("Ereur_quantite");
 const erreurImage = document.getElementById("Erreur_image");
 
-
 // la function dr recuperplante
 async function Recupererplante() {
   try {
     const response = await fetch("./plants.json");
-    
+
     const Plantes = await response.json();
     table_plante.push(...Plantes.plants);
     console.log(Plantes.plants);
@@ -56,8 +55,29 @@ Recupererplante();
 // la function d affichage
 function affichage(table) {
   const list_plante = document.querySelector("#list_plante");
+  const messageAucune = document.querySelector(".Aucune");
 
   list_plante.innerHTML = "";
+
+  if (table.length === 0) {
+    messageAucune.classList.add("visible");
+
+    if (table_plante.length === 0) {
+      messageAucune.querySelector("h3").textContent =
+        "Votre inventaire est vide";
+
+      messageAucune.querySelector("p").textContent =
+        "Ajoutez votre première plante pour commencer.";
+    } else {
+      messageAucune.querySelector("h3").textContent = "Aucune plante trouvée";
+
+      messageAucune.querySelector("p").textContent =
+        "Essayez un autre mot-clé ou modifiez vos filtres.";
+    }
+
+    return;
+  }
+  messageAucune.classList.remove("visible");
 
   table.forEach((element) => {
     const div_carte = document.createElement("div");
@@ -120,11 +140,10 @@ function affichage(table) {
     const btn_supprimer = document.createElement("button");
     btn_supprimer.textContent = "Supprimer";
     btn_supprimer.classList.add("btn-supprimer");
-    btn_supprimer.addEventListener("click",function () {
-          dialog_confirmation.showModal();
-          id_supprimer = element.id ;
-          
-    })
+    btn_supprimer.addEventListener("click", function () {
+      dialog_confirmation.showModal();
+      id_supprimer = element.id;
+    });
     div_button.append(btn_modifier, btn_supprimer);
 
     div_titres.append(
@@ -143,7 +162,6 @@ function affichage(table) {
 }
 //   la function d ajouter
 function ajouter() {
-  const form = document.querySelector(".form-plante");
   const image = document.querySelector("#image").value;
   const category = document.querySelector("#categorie").value;
   const nom = document.querySelector("#nom").value;
@@ -151,28 +169,25 @@ function ajouter() {
   const exposition = document.querySelector("#exposition").value;
   const quantite = document.querySelector("#quantite").value;
   const scientificName = document.querySelector("#scientificName").value;
-  
-    
-    
- 
-      if (!validation(nom, scientificName, quantite, prix,image)) {
-        return;
-      }
+
+  if (!validation(nom, scientificName, quantite, prix, image)) {
+    return;
+  }
 
   if (idmodification == null) {
     let ida = ajouterdid(table_plante);
 
     const plante_ajouter = {
-      name: nom,  // 
+      name: nom, //
       scientificName: scientificName,
-      category: category, 
+      category: category,
       exposition: exposition,
-      price: Number(prix) ,
-      quantity: Number(quantite) ,
+      price: Number(prix),
+      quantity: Number(quantite),
       image: image,
       id: `plt-${ida}`,
     };
-    console.log("prix type",typeof prix);
+    console.log("prix type", typeof prix);
     table_plante.push(plante_ajouter);
   } else {
     const plante = table_plante.find(function (d) {
@@ -184,12 +199,12 @@ function ajouter() {
         (plante.category = category),
         (plante.exposition = exposition),
         (plante.price = Number(prix)),
-        (plante.quantity =Number(quantite) ),
+        (plante.quantity = Number(quantite)),
         (plante.image = image));
     }
-     idmodification = null; 
+    idmodification = null;
   }
-  console.log("prix type",typeof prix);
+  console.log("prix type", typeof prix);
   form.reset();
   console.log(table_plante);
   dialog.close();
@@ -201,17 +216,14 @@ function ajouter() {
   erreurQuantite.textContent = "";
   erreurPrix.textContent = "";
   erreurImage.textContent = "";
-
 }
-// validation de form 
-function validation(nom, scientificName, quantite, prix ,image) {
-
+// validation de form
+function validation(nom, scientificName, quantite, prix, image) {
   erreurNom.textContent = "";
   erreurScientifique.textContent = "";
   erreurQuantite.textContent = "";
   erreurPrix.textContent = "";
   erreurImage.textContent = "";
-
 
   if (!nomregex.test(nom)) {
     erreurNom.textContent = "Le nom est invalide";
@@ -233,8 +245,8 @@ function validation(nom, scientificName, quantite, prix ,image) {
     return false;
   }
   if (image !== "" && !regexImage.test(image)) {
-     erreurImage.textContent = "Veuillez saisir une URL valide.";
-     return false;
+    erreurImage.textContent = "Veuillez saisir une URL valide.";
+    return false;
   }
 
   return true;
@@ -327,142 +339,196 @@ function ajouterdid(table) {
 
   return String(nouveId).padStart(3, "0");
 }
-
-
 // la function de suprimer
 function supprimer(ID) {
-    const id_suprimer = table_plante.find((plante)=>{
-          return plante.id == ID ;
-    })
-    if (id_suprimer) {
-         table_plante  = table_plante.filter((plante)=>{
-                 return plante.id !== ID; 
-         })
-         
-    }
-
+  const id_suprimer = table_plante.find((plante) => {
+    return plante.id == ID;
+  });
+  if (id_suprimer) {
+    table_plante = table_plante.filter((plante) => {
+      return plante.id !== ID;
+    });
+  }
 }
-// la fonction d filtrage 
+// la fonction d filtrage
 function Rechrche() {
-    
-   let filtrage = table_plante.filter((plante)=> {
-                        let nom = plante.name.toLowerCase();
-                        let nomScientifique = plante.scientificName.toLowerCase();
-                        let valeur = button_recherche.value.toLowerCase();
-        let rechrche = nom.includes(valeur)||
-                       nomScientifique.includes(valeur) || 
-                       valeur =="" ;
-           let tri_category =      categorie_plante.value == "" ||  plante.category == categorie_plante.value;
-            return  rechrche && tri_category ;
-
-   })
-        switch (tri_plante.value) {
-            case "nom-asc":
-                  filtrage.sort((a , b) => a.name.localeCompare(b.name));
-                break;
-            case "nom-desc" :
-                filtrage.sort((a , b) => b.name.localeCompare(a.name));
-                break
-            case "prix-asc":
-                filtrage.sort((a , b) => b.price - a.price);
-                 break
-           case "prix-desc":
-                filtrage.sort((a , b) => a.price - b.price);
-                 break
-           case "stock-asc":
-                filtrage.sort((a , b) => b.quantity - a.quantity);
-                 break
-           case "stock-desc":
-                filtrage.sort((a , b) => a.quantity - b.quantity);
-                 break
-            default:
-                break;
-        }
-       affichage(filtrage) 
-   }
-tri_plante.addEventListener("change",Rechrche)
-button_recherche.addEventListener("input" ,Rechrche)
-categorie_plante.addEventListener("change",Rechrche)
-// confirmation de supprimer 
-Annuler_supprimer.addEventListener("click",(d)=>{
-      dialog_confirmation.close()
-})
+  let filtrage = table_plante.filter((plante) => {
+    let nom = plante.name.toLowerCase();
+    let nomScientifique = plante.scientificName.toLowerCase();
+    let valeur = button_recherche.value.toLowerCase();
+    let rechrche =
+      nom.includes(valeur) || nomScientifique.includes(valeur) || valeur == "";
+    let tri_category =
+      categorie_plante.value == "" || plante.category == categorie_plante.value;
+    return rechrche && tri_category;
+  });
+  switch (tri_plante.value) {
+    case "nom-asc":
+      filtrage.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case "nom-desc":
+      filtrage.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+    case "prix-asc":
+      filtrage.sort((a, b) => a.price - b.price);
+      break;
+    case "prix-desc":
+      filtrage.sort((a, b) => b.price - a.price);
+      break;
+    case "stock-asc":
+      filtrage.sort((a, b) => a.quantity - b.quantity);
+      break;
+    case "stock-desc":
+      filtrage.sort((a, b) => b.quantity - a.quantity);
+      break;
+    default:
+      break;
+  }
+  affichage(filtrage);
+}
+tri_plante.addEventListener("change", Rechrche);
+button_recherche.addEventListener("input", Rechrche);
+categorie_plante.addEventListener("change", Rechrche);
+// confirmation de supprimer
+Annuler_supprimer.addEventListener("click", (d) => {
+  dialog_confirmation.close();
+});
 inputNom.addEventListener("input", function () {
-    const nom = inputNom.value.trim();
+  const nom = inputNom.value.trim();
 
-    if (nom === "") {
-        erreurNom.textContent = "";
-    } else if (!nomregex.test(nom)) {
-        erreurNom.textContent = "Le nom doit contenir entre 3 et 30 caractères.";
-    } else {
-        erreurNom.textContent = "";
-    }
+  if (nom === "") {
+    erreurNom.textContent = "";
+  } else if (!nomregex.test(nom)) {
+    erreurNom.textContent = "Le nom doit contenir entre 3 et 30 caractères.";
+  } else {
+    erreurNom.textContent = "";
+  }
 });
 
 inputScientifique.addEventListener("input", function () {
-    const scientifique = inputScientifique.value.trim();
+  const scientifique = inputScientifique.value.trim();
 
-    if (scientifique === "") {
-        erreurScientifique.textContent = "";
-    } else if (!regexScientifique.test(scientifique)) {
-        erreurScientifique.textContent = "Le nom scientifique doit contenir entre 3 et 50 caractères.";
-    } else {
-        erreurScientifique.textContent = "";
-    }
+  if (scientifique === "") {
+    erreurScientifique.textContent = "";
+  } else if (!regexScientifique.test(scientifique)) {
+    erreurScientifique.textContent =
+      "Le nom scientifique doit contenir entre 3 et 50 caractères.";
+  } else {
+    erreurScientifique.textContent = "";
+  }
 });
 inputPrix.addEventListener("input", function () {
-    const prix = inputPrix.value.trim();
+  const prix = inputPrix.value.trim();
 
-    if (prix === "") {
-        erreurPrix.textContent = "";
-    } else if (!regexPrix.test(prix) || Number(prix) <= 0) {
-        erreurPrix.textContent = "Veuillez saisir un prix supérieur à 0.";
-    } else {
-        erreurPrix.textContent = "";
-    }
+  if (prix === "") {
+    erreurPrix.textContent = "";
+  } else if (!regexPrix.test(prix) || Number(prix) <= 0) {
+    erreurPrix.textContent = "Veuillez saisir un prix supérieur à 0.";
+  } else {
+    erreurPrix.textContent = "";
+  }
 });
 inputQuantite.addEventListener("input", function () {
-    const quantite = inputQuantite.value.trim();
+  const quantite = inputQuantite.value.trim();
 
-    if (quantite === "") {
-        erreurQuantite.textContent = "";
-    } else if (!regexQuantite.test(quantite)) {
-        erreurQuantite.textContent = "La quantité doit être un nombre entier positif.";
-    } else {
-        erreurQuantite.textContent = "";
-    }
+  if (quantite === "") {
+    erreurQuantite.textContent = "";
+  } else if (!regexQuantite.test(quantite)) {
+    erreurQuantite.textContent =
+      "La quantité doit être un nombre entier positif.";
+  } else {
+    erreurQuantite.textContent = "";
+  }
 });
 inputImage.addEventListener("input", function () {
-    const image = inputImage.value.trim();
+  const image = inputImage.value.trim();
 
-    if (image === "") {
-        erreurImage.textContent = "";
-    } else if (!regexImage.test(image)) {
-        erreurImage.textContent = "Veuillez saisir une URL valide.";
-    } else {
-        erreurImage.textContent = "";
-    }
+  if (image === "") {
+    erreurImage.textContent = "";
+  } else if (!regexImage.test(image)) {
+    erreurImage.textContent = "Veuillez saisir une URL valide.";
+  } else {
+    erreurImage.textContent = "";
+  }
 });
 supprimer_plante.addEventListener("click", () => {
-    supprimer(id_supprimer);
+  supprimer(id_supprimer);
 
-    affichage(table_plante);
-    statistique();
-    Stock_critique();
+  affichage(table_plante);
+  statistique();
+  Stock_critique();
 
-    dialog_confirmation.close();
-    id_supprimer = null;
-
+  dialog_confirmation.close();
+  id_supprimer = null;
 });
 btnAjouter.addEventListener("click", () => {
   dialog.showModal();
 });
 btnAnnuler.addEventListener("click", () => {
   dialog.close();
+  idmodification = null;
+  titre_modifier.textContent = "Ajouter une plante";
+  text_modifier.textContent =
+    " Enrichissez votre pépinière avec de nouvelles plantes et gardez votre collection bien organisée.";
+  form.reset();
 });
 button_ajouter.addEventListener("click", function (event) {
   event.preventDefault();
   ajouter();
 });
 
+async function recuperlenom(name) {
+  try {
+    const respnse = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=10&language=fr&format=json`,
+    );
+    if (!respnse.ok) {
+      throw new Error("Erreur lors de la récupération des données");
+    }
+    const data = await respnse.json();
+    return data.results[0];
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+async function affiche_info(latitude, longitude) {
+  try {
+    const response = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m`,
+    );
+    if (!response.ok) {
+      throw new Error("Erreur lors de la récupération des données");
+    }
+    const data = await response.json();
+    const temperature = data.current.temperature_2m;
+    const vent = data.current.wind_speed_10m;
+    const pluie = data.current.precipitation;
 
+    document.getElementById("temperature").textContent = `${temperature}°C`;
+    document.getElementById("vent").textContent = `${vent} km/h`;
+    document.getElementById("pluie").textContent = `${pluie} mm`;
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+const ville_rechrche = document.getElementById("ville");
+   const ville = await recuperlenom(ville_rechrche.value);
+   const ville_metio = document.querySelector(".ville-meteo");
+ville_rechrche.addEventListener("input", () => {
+  Rechreh_Api();
+});
+async function Rechreh_Api() {
+  if (ville_rechrche.value.trim() === "") {
+    console.log("Ecrivez une ville");
+    return;
+  }
+  if (!ville) {
+    return;
+  }
+  
+  
+        ville_metio.textContent = ` ${ville.name} , ${ville.country}`;
+  await affiche_info(ville.latitude, ville.longitude);
+
+}
