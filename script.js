@@ -659,7 +659,6 @@ window.addEventListener("offline", () => {
   requeteMeteo++;
 
   vider_meteo();
-
   const message = document.getElementById("message-meteo");
   message.className = "erreur";
   message.textContent =
