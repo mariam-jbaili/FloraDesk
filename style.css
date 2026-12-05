@@ -538,6 +538,9 @@ main {
     color: var(--blanc);
    
 }
+.btn-ajouter:hover {
+    background-color: var(--vert-fonce);
+}
 #btnAnnuler{
     padding: 13px 22px;
     border-radius: 9px;
@@ -643,7 +646,7 @@ dialog .ajout-plante::-webkit-scrollbar {
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s ease;
-    white-space: nowrap;
+    
 }
 
 #reset_filtre:hover {
@@ -801,18 +804,22 @@ dialog .ajout-plante::-webkit-scrollbar {
 }
 
 .btn-modifier {
-    background: var(--vert-fonce);
+    background: var(--vert-foret);
     color: var(--blanc);
 }
 
 .btn-modifier:hover {
-    background: var(--vert-foret);
+    background: var(--vert-fonce);
 }
 
 .btn-supprimer {
     background: var(--blanc-casse);
     color: var(--rouge);
     border: 1px solid var(--rouge) !important;
+}
+.btn-supprimer:hover {
+    background: var(--rouge);
+    color: var(--blanc-casse);
 }
 .Aucune {
     display: none;
